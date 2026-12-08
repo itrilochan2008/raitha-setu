@@ -183,7 +183,7 @@ export function ProfilePage({ navigate }: { navigate: Navigate }) {
                 key={code}
                 onClick={() => setLang(code)}
                 className={`rounded-xl border px-3 py-2 text-[11px] font-extrabold ${
-                  lang === code ? 'border-leaf bg-[#f2f9ec] text-leaf-deep' : 'border-line text-muted'
+                  lang === code ? 'border-leaf bg-[#e9f0d6] text-leaf-deep' : 'border-line text-muted'
                 }`}
               >
                 {code === 'en' ? 'English' : 'ಕನ್ನಡ'}

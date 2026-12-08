@@ -153,7 +153,7 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
                 ))}
               </div>
             ) : (
-              <p className="mt-2 rounded-xl bg-[#fdf1d6] px-3 py-2 text-center text-[10.5px] font-semibold text-[#8f5b00]">
+              <p className="mt-2 rounded-xl bg-[#ffe6b8] px-3 py-2 text-center text-[10.5px] font-semibold text-[#8f5b00]">
                 {t('noLiveOperators')}
               </p>
             )}
@@ -187,7 +187,7 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
                 <Phone size={15} />
               </a>
             </div>
-            <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#f3f8ee] px-2.5 py-2">
+            <div className="mt-3 flex items-center gap-2 rounded-xl bg-[#e9f0d6] px-2.5 py-2">
               <BadgeCheck size={13} className="text-leaf" />
               <p className="text-[10px] font-semibold text-body">
                 {order.status === 'accepted'
@@ -220,7 +220,7 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
 
       {order.status === 'completed' ? (
         <div className="px-4 pt-3">
-          <div className="card border-leaf/30 bg-[#f2f9ec] p-4">
+          <div className="card border-leaf/30 bg-[#e9f0d6] p-4">
             <div className="flex items-center gap-2">
               <BadgeCheck size={16} className="text-leaf" />
               <p className="text-[13px] font-extrabold text-ink">{t('statusCompleted')}</p>

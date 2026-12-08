@@ -144,7 +144,7 @@ export function TradePage({ navigate }: { navigate: Navigate }) {
                     {tone !== 'ok' ? (
                       <span
                         className={`absolute right-1.5 top-1.5 rounded-full px-1.5 py-0.5 text-[8px] font-extrabold ${
-                          tone === 'out' ? 'bg-[#fbe4e0] text-[#a42c1e]' : 'bg-[#fdf1d6] text-[#8f5b00]'
+                          tone === 'out' ? 'bg-[#fbe4e0] text-[#a42c1e]' : 'bg-[#ffe6b8] text-[#8f5b00]'
                         }`}
                       >
                         {tone === 'out' ? t('outOfStock') : t('lowStock')}
@@ -276,7 +276,7 @@ function ItemSheet({
     >
       {placed ? (
         <div className="py-6 text-center">
-          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#e5f6df] text-leaf-deep">
+          <div className="mx-auto grid h-14 w-14 place-items-center rounded-full bg-[#e9f0d6] text-leaf-deep">
             <BadgeCheck size={26} />
           </div>
           <p className="mt-3 text-[16px] font-extrabold text-ink">{t('orderPlaced')}</p>

@@ -72,7 +72,7 @@ export function ServicePage({
     <div className="page" style={{ paddingBottom: 132 }}>
       <div className="relative h-[250px] overflow-hidden">
         <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.55)_0%,rgba(5,20,11,.05)_38%,rgba(246,248,240,.98)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.55)_0%,rgba(5,20,11,.05)_38%,rgba(243,234,215,.98)_100%)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
           <button
             onClick={() => navigate('services')}
@@ -134,7 +134,7 @@ export function ServicePage({
             <ul className="mt-1.5 grid grid-cols-1 gap-1.5">
               {pkg.includes.map((item) => (
                 <li key={item.en} className="flex items-center gap-2 text-[11px] text-body">
-                  <span className="grid h-4 w-4 place-items-center rounded-full bg-[#e6f5df] text-[8px] font-extrabold text-leaf-deep">
+                  <span className="grid h-4 w-4 place-items-center rounded-full bg-[#e9f0d6] text-[8px] font-extrabold text-leaf-deep">
                     ✓
                   </span>
                   {l(item)}

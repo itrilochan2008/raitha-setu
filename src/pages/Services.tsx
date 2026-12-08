@@ -131,6 +131,17 @@ export function ServicesPage({
         </button>
       </header>
 
+      <div className="ticker mt-3" aria-hidden>
+        <div className="ticker-track">
+          {[...categories, ...categories].map((category, index) => (
+            <span key={`${category.id}-${index}`}>
+              {l(category.name)}
+              <i>✳</i>
+            </span>
+          ))}
+        </div>
+      </div>
+
       <div className="px-5">
         {activeOrder && activeName ? (
           <button
@@ -164,7 +175,7 @@ export function ServicesPage({
       </div>
 
       <section className="px-5 pt-4">
-        <div className="relative overflow-hidden rounded-[26px] border border-[#1d4b2e] shadow-[0_24px_50px_-30px_rgba(10,40,22,.9)]">
+        <div className="hero-3d relative overflow-hidden rounded-[14px] border-[1.5px] border-ink shadow-[5px_6px_0_rgba(21,20,14,.9)]">
           <img src="/images/svc-tractor.jpg" alt="" className="h-[248px] w-full object-cover" />
           <div
             className="absolute inset-0"
@@ -362,7 +373,7 @@ export function ServicesPage({
                 setLocationSheet(false)
               }}
               className={`flex w-full items-center gap-3 rounded-2xl border p-3 text-left ${
-                item.id === district ? 'border-leaf bg-[#f2f9ec]' : 'border-line bg-white'
+                item.id === district ? 'border-leaf bg-[#e9f0d6]' : 'border-line bg-white'
               }`}
             >
               <span className="grid h-9 w-9 place-items-center rounded-xl bg-wash text-leaf-deep">

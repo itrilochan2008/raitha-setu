@@ -60,21 +60,22 @@ export function Sheet({
 export function Logo({ size = 40 }: { size?: number }) {
   return (
     <div
-      className="relative grid flex-none place-items-center overflow-hidden rounded-[13px] text-white shadow-[0_10px_22px_-12px_rgba(12,45,25,0.9)]"
+      className="relative grid flex-none place-items-center overflow-hidden rounded-[9px]"
       style={{
         width: size,
         height: size,
-        background: 'linear-gradient(155deg,#5cc17a 0%,#237b45 55%,#11502c 100%)',
-        boxShadow: 'inset 0 1px 0 rgba(255,255,255,.45), inset 0 -6px 12px rgba(0,0,0,.28)',
+        background: '#f3ead7',
+        border: '1.5px solid #15140e',
+        boxShadow: '2px 2px 0 rgba(21,20,14,.9)',
       }}
       aria-hidden
     >
-      <svg viewBox="0 0 32 32" width={size * 0.66} height={size * 0.66} fill="none">
-        <path d="M6 20h20v4H6z" fill="#eafbe2" opacity=".9" />
-        <path d="M9 20V14h8l3 6" fill="#eafbe2" />
-        <circle cx="11" cy="24" r="3.4" fill="#0d2f1c" stroke="#eafbe2" strokeWidth="1.6" />
-        <circle cx="23" cy="24" r="2.6" fill="#0d2f1c" stroke="#eafbe2" strokeWidth="1.6" />
-        <path d="M19 9c3-3 6-2 7-2 0 2 0 6-4 8" stroke="#c8f08a" strokeWidth="1.8" strokeLinecap="round" />
+      <svg viewBox="0 0 32 32" width={size * 0.68} height={size * 0.68} fill="none">
+        <path d="M6 20h20v4H6z" fill="#f2a63b" />
+        <path d="M9 20V14h8l3 6" fill="#15140e" />
+        <circle cx="11" cy="24" r="3.4" fill="#f3ead7" stroke="#15140e" strokeWidth="1.7" />
+        <circle cx="23" cy="24" r="2.6" fill="#f3ead7" stroke="#15140e" strokeWidth="1.7" />
+        <path d="M19 9c3-3 6-2 7-2 0 2 0 6-4 8" stroke="#1c7a46" strokeWidth="1.9" strokeLinecap="round" />
       </svg>
     </div>
   )
@@ -188,7 +189,7 @@ export function OrderTimeline({ status }: { status: OrderStatus }) {
 
 export function OtpCode({ label, code, note }: { label: string; code: string; note: string }) {
   return (
-    <div className="rounded-2xl border border-leaf/25 bg-[#f1f9e8] p-3">
+    <div className="rounded-2xl border border-leaf/25 bg-[#e9f0d6] p-3">
       <div className="flex items-center justify-between">
         <p className="eyebrow text-leaf-deep">{label}</p>
         <span className="flex gap-1">

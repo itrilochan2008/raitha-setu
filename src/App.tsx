@@ -8,6 +8,7 @@ import { WhatsAppFab } from './components/ui'
 import { isOwnerIdentifier, useI18n } from './lib/i18n'
 import type { Page, PageParams } from './lib/pages'
 import { useStore } from './lib/store'
+import { useDepthScroll } from './lib/useDepthScroll'
 import { CategoryPage } from './pages/Category'
 import { OperatorPage } from './pages/Operator'
 import { OwnerPage } from './pages/Owner'
@@ -39,6 +40,8 @@ export function App() {
       setParams({})
     }
   }, [user])
+
+  useDepthScroll(`${page}-${params.orderId ?? params.serviceId ?? params.packageId ?? params.categoryId ?? ''}`)
 
   const navigate = useCallback(
     (next: Page, nextParams: PageParams = {}) => {
@@ -99,6 +102,7 @@ export function App() {
     return (
       <>
         <div className="shell-bg" />
+        <div className="grain" aria-hidden />
         <div className="app-shell">
           <Login />
         </div>
@@ -110,6 +114,10 @@ export function App() {
   return (
     <>
       <div className="shell-bg" />
+      <div className="grain" aria-hidden />
+      <div className="scroll-rail" aria-hidden>
+        <span />
+      </div>
       {!online ? (
         <div className="fixed left-1/2 top-0 z-[60] w-full max-w-[460px] -translate-x-1/2 bg-[#8c2a1d] px-4 pb-1.5 pt-[max(6px,env(safe-area-inset-top))] text-center text-[9.5px] font-semibold text-white">
           {t('offlineBanner')}

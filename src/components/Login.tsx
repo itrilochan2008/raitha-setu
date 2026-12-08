@@ -98,7 +98,7 @@ export function Login() {
           className="absolute inset-0"
           style={{
             background:
-              'linear-gradient(180deg, rgba(6,21,12,.62) 0%, rgba(6,21,12,.2) 42%, rgba(246,248,240,.96) 100%)',
+              'linear-gradient(180deg, rgba(6,21,12,.62) 0%, rgba(6,21,12,.2) 42%, rgba(243,234,215,.97) 100%)',
           }}
         />
         <div className="absolute inset-x-0 top-0 flex items-start justify-between px-5 pt-[max(16px,env(safe-area-inset-top))]">

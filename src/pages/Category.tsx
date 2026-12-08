@@ -22,7 +22,7 @@ export function CategoryPage({
     <div className="page">
       <div className="relative h-[214px] overflow-hidden">
         <img src={category.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.65)_0%,rgba(5,20,11,.15)_45%,rgba(246,248,240,.98)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.65)_0%,rgba(5,20,11,.15)_45%,rgba(243,234,215,.98)_100%)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
           <button
             onClick={() => navigate('services')}

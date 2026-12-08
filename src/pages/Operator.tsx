@@ -299,7 +299,7 @@ export function OperatorPage({ navigate }: { navigate: Navigate }) {
               const service = serviceById(order.serviceId)
               return (
                 <div key={order.id} className="flex items-center gap-2.5 rounded-xl border border-line bg-white px-3 py-2.5">
-                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#e5f6df] text-leaf-deep">
+                  <span className="grid h-8 w-8 place-items-center rounded-lg bg-[#e9f0d6] text-leaf-deep">
                     <Check size={14} />
                   </span>
                   <div className="min-w-0 flex-1">
@@ -357,7 +357,7 @@ function InstantCard({
   const seconds = Math.max(0, 180 - Math.floor((Date.now() - order.createdAt) / 1000))
   const km = haversineKm([profileLat, profileLng], [order.lat, order.lng])
   return (
-    <div className="card border-[#f0d6a8] bg-[#fffaf0] p-3">
+    <div className="card border-ink bg-[#fff4d9] p-3">
       <div className="flex items-center justify-between">
         <span className="flex items-center gap-1.5 text-[9px] font-extrabold uppercase tracking-[0.12em] text-[#8f5b00]">
           <BellRing size={11} className="ring-bell" /> {t('incomingTitle')}
@@ -407,7 +407,7 @@ function ScheduledCard({
   const km = haversineKm([lat, lng], [order.lat, order.lng])
   return (
     <div className="card flex items-center gap-2.5 p-3">
-      <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-[#edf3e7] text-leaf-deep">
+      <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-[#e9f0d6] text-leaf-deep">
         <CalendarDays size={16} />
       </span>
       <div className="min-w-0 flex-1">
