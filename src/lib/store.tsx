@@ -1,15 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react'
 import type { ReactNode } from 'react'
 
-import {
-  categoryOf,
-  demoPartners,
-  districts,
-  makeId,
-  packageById,
-  serviceById,
-  tradeItems,
-} from './data'
+import { categoryOf, districts, makeId, packageById, serviceById, tradeItems } from './data'
 import type { CategoryId, TradeItem } from './data'
 import { isOwnerIdentifier, useI18n } from './i18n'
 
@@ -67,7 +59,6 @@ export type Order = {
   operatorId?: string
   operatorName?: string
   operatorPhone?: string
-  simulated?: boolean
   createdAt: number
   acceptedAt?: number
   arrivedAt?: number
@@ -275,58 +266,6 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     [state.profiles, state.sessionId],
   )
 
-  const notifyRef = useRef(notify)
-  notifyRef.current = notify
-
-  // Demo dispatch: if no registered operator is online, the nearest seeded
-  // partner accepts after a few seconds and the demo job walks the OTP stages.
-  useEffect(() => {
-    const timer = window.setInterval(() => {
-      const now = Date.now()
-      setState((prev) => {
-        let dirty = false
-        const orders = prev.orders.map((order) => {
-          if (order.status === 'searching' && now - order.createdAt > 6000) {
-            const realOnline = prev.profiles.some((p) => p.online && p.categories.includes(categoryOf(order.serviceId) as CategoryId))
-            if (realOnline) return order
-            const candidates = demoPartners
-              .filter((p) => p.online && p.categories.includes(categoryOf(order.serviceId) as CategoryId))
-              .map((p) => ({ partner: p, km: Math.sqrt((p.lat - order.lat) ** 2 + (p.lng - order.lng) ** 2) * 111 }))
-              .filter((c) => c.km <= 30)
-              .sort((a, b) => a.km - b.km)
-            if (!candidates.length) return order
-            const chosen = candidates[0].partner
-            dirty = true
-            return {
-              ...order,
-              status: 'accepted' as const,
-              operatorId: chosen.id,
-              operatorName: chosen.name,
-              operatorPhone: chosen.phone,
-              acceptedAt: now,
-              simulated: true,
-            }
-          }
-          if (order.simulated && order.status === 'accepted' && order.acceptedAt && now - order.acceptedAt > 9000) {
-            dirty = true
-            return { ...order, status: 'arrived' as const, arrivedAt: now }
-          }
-          if (order.simulated && order.status === 'arrived' && order.arrivedAt && now - order.arrivedAt > 8000) {
-            dirty = true
-            return { ...order, status: 'working' as const, workingAt: now }
-          }
-          if (order.simulated && order.status === 'working' && order.workingAt && now - order.workingAt > 22000) {
-            dirty = true
-            return { ...order, status: 'completed' as const, completedAt: now }
-          }
-          return order
-        })
-        return dirty ? { ...prev, orders } : prev
-      })
-    }, 1500)
-    return () => window.clearInterval(timer)
-  }, [])
-
   const signup: StoreValue['signup'] = useCallback(
     (input) => {
       const name = input.name.trim()
@@ -479,8 +418,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         lng: input.lng,
         amount,
         status: input.mode === 'instant' ? 'searching' : 'requested',
-        startOtp: otp(),
-        endOtp: otp(),
+        startOtp: '',
+        endOtp: '',
         createdAt: Date.now(),
         declinedBy: [],
       }
@@ -511,13 +450,22 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     )
   }, [state.orders, user])
 
+  // Only an operator who is actually online can take a job. The job then leaves
+  // the open pool for everyone else, and the start/finish OTPs are minted here —
+  // the customer never sees a code before someone has accepted.
   const acceptOrder = useCallback(
     (orderId: string) => {
-      if (!profile) return false
+      if (!profile || !profile.online) return false
       const target = state.orders.find((o) => o.id === orderId)
-      if (!target || !['searching', 'requested'].includes(target.status)) return false
-      setState((prev) =>
-        markCreated(
+      if (!target || target.operatorId) return false
+      if (!['searching', 'requested'].includes(target.status)) return false
+      const category = categoryOf(target.serviceId)
+      if (!category || !profile.categories.includes(category)) return false
+      const at = Date.now()
+      setState((prev) => {
+        const fresh = prev.orders.find((o) => o.id === orderId)
+        if (!fresh || fresh.operatorId || !['searching', 'requested'].includes(fresh.status)) return prev
+        return markCreated(
           {
             ...prev,
             orders: prev.orders.map((o) =>
@@ -528,15 +476,16 @@ export function StoreProvider({ children }: { children: ReactNode }) {
                     operatorId: profile.userId,
                     operatorName: profile.name,
                     operatorPhone: profile.phone,
-                    acceptedAt: Date.now(),
-                    simulated: false,
+                    acceptedAt: at,
+                    startOtp: o.startOtp || otp(),
+                    endOtp: o.endOtp || otp(),
                   }
                 : o,
             ),
           },
           'Job accepted',
-        ),
-      )
+        )
+      })
       return true
     },
     [profile, state.orders],
@@ -572,7 +521,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const verifyStart = useCallback(
     (orderId: string, code: string) => {
       const target = state.orders.find((o) => o.id === orderId)
-      if (!target || target.startOtp !== code.trim()) return false
+      if (!target || target.status !== 'arrived') return false
+      if (!target.startOtp || target.startOtp !== code.trim()) return false
       setState((prev) =>
         markCreated(
           {
@@ -592,7 +542,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const verifyEnd = useCallback(
     (orderId: string, code: string) => {
       const target = state.orders.find((o) => o.id === orderId)
-      if (!target || target.endOtp !== code.trim()) return false
+      if (!target || target.status !== 'working') return false
+      if (!target.endOtp || target.endOtp !== code.trim()) return false
       setState((prev) =>
         markCreated(
           {

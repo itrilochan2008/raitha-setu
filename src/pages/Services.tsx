@@ -18,7 +18,7 @@ import type { LucideIcon } from 'lucide-react'
 
 import { MapView } from '../components/MapView'
 import { LangSwitch, Logo, SectionHead, Sheet, StatusPill } from '../components/ui'
-import { categories, demoPartners, districtById, districts, haversineKm, packages, serviceById, services } from '../lib/data'
+import { categories, districtById, districts, haversineKm, packages, serviceById, services } from '../lib/data'
 import type { CategoryId } from '../lib/data'
 import { inr, useI18n } from '../lib/i18n'
 import type { Navigate } from '../lib/pages'
@@ -42,7 +42,7 @@ export function ServicesPage({
   navigate: Navigate
 }) {
   const { t, l } = useI18n()
-  const { user, activeOrder } = useStore()
+  const { user, activeOrder, state } = useStore()
   const [locationSheet, setLocationSheet] = useState(false)
   const [coords, setCoords] = useState<[number, number]>(districtById(district).center)
   const [notice, setNotice] = useState('')
@@ -52,16 +52,18 @@ export function ServicesPage({
     setNotice('')
   }, [district])
 
-  const partners = useMemo(() => demoPartners.filter((p) => p.district === district), [district])
-  const onlineCount = partners.filter((p) => p.online).length
+  // Real, signed-in operators who switched themselves on — nothing seeded.
+  const partners = useMemo(
+    () => state.profiles.filter((p) => p.online && p.district === district),
+    [district, state.profiles],
+  )
+  const onlineCount = partners.length
   const unit = districtById(district)
 
   const markers = useMemo(
     () => [
       { id: 'me', lat: coords[0], lng: coords[1], kind: 'me' as const, label: t('yourLocation') },
-      ...partners
-        .filter((p) => p.online)
-        .map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, kind: 'partner' as const, label: p.name })),
+      ...partners.map((p) => ({ id: p.userId, lat: p.lat, lng: p.lng, kind: 'partner' as const, label: p.name })),
     ],
     [coords, partners, t],
   )
@@ -309,23 +311,27 @@ export function ServicesPage({
             <span className="text-[9.5px] text-muted">{t('mapHint')}</span>
           </div>
           <div className="divide-y divide-line">
-            {partners.slice(0, 2).map((partner) => (
-              <div key={partner.id} className="flex items-center gap-2.5 px-3 py-2.5">
-                <span className="grid h-8 w-8 place-items-center rounded-xl bg-wash text-leaf-deep">
-                  <Tractor size={15} />
-                </span>
-                <div className="min-w-0 flex-1">
-                  <p className="truncate text-[11.5px] font-extrabold text-ink">{partner.name}</p>
-                  <p className="truncate text-[10px] text-muted">{l(partner.machine)}</p>
+            {partners.length === 0 ? (
+              <p className="px-3 py-3 text-[10.5px] leading-snug text-muted">{t('noOperatorsNear')}</p>
+            ) : (
+              partners.slice(0, 2).map((partner) => (
+                <div key={partner.userId} className="flex items-center gap-2.5 px-3 py-2.5">
+                  <span className="grid h-8 w-8 place-items-center rounded-xl bg-wash text-leaf-deep">
+                    <Tractor size={15} />
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-[11.5px] font-extrabold text-ink">{partner.name}</p>
+                    <p className="truncate text-[10px] text-muted">{partner.machine || partner.village}</p>
+                  </div>
+                  <div className="text-right">
+                    <p className="text-[10px] font-extrabold text-leaf-deep">
+                      {haversineKm(coords, [partner.lat, partner.lng]).toFixed(0)} {t('kmAway')}
+                    </p>
+                    <p className="text-[9px] text-muted">{t('online')}</p>
+                  </div>
                 </div>
-                <div className="text-right">
-                  <p className="text-[10px] font-extrabold text-leaf-deep">
-                    {haversineKm(coords, [partner.lat, partner.lng]).toFixed(0)} {t('kmAway')}
-                  </p>
-                  <p className="text-[9px] text-muted">{partner.online ? t('online') : t('offline')}</p>
-                </div>
-              </div>
-            ))}
+              ))
+            )}
           </div>
         </div>
       </section>

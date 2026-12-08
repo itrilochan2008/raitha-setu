@@ -16,7 +16,7 @@ import { useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { EmptyState, LangSwitch, Logo, SectionHead, StatusPill } from '../components/ui'
-import { categories, demoPartners, serviceById, services, tradeItems } from '../lib/data'
+import { categories, serviceById, services, tradeItems } from '../lib/data'
 import { formatDate, inr, isOwnerIdentifier, useI18n } from '../lib/i18n'
 import type { Navigate } from '../lib/pages'
 import { useStore } from '../lib/store'
@@ -45,7 +45,6 @@ export function OwnerPage({ navigate }: { navigate: Navigate }) {
   }
 
   const onlineRegistered = state.profiles.filter((p) => p.online).length
-  const onlineDemo = demoPartners.filter((p) => p.online).length
   const completed = state.orders.filter((o) => o.status === 'completed')
   const commission = completed.reduce((sum, order) => sum + Math.round(order.amount * 0.08), 0)
   const tradeValue = state.tradeOrders.reduce((sum, order) => sum + order.amount, 0)
@@ -87,7 +86,7 @@ export function OwnerPage({ navigate }: { navigate: Navigate }) {
         <Kpi
           icon={<Users size={15} />}
           label={t('operatorsOnline')}
-          value={String(onlineRegistered + onlineDemo)}
+          value={String(onlineRegistered)}
           note={`${state.profiles.length} ${t('registeredOperators').toLowerCase()}`}
           tone="#3f8fc4"
         />

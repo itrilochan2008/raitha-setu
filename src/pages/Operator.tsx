@@ -19,7 +19,7 @@ import { useEffect, useState } from 'react'
 import type { ReactNode } from 'react'
 
 import { EmptyState, LangSwitch, Logo, SectionHead, Sheet, StatusPill } from '../components/ui'
-import { categories, categoryOf, demoPartners, districtById, districts, haversineKm, serviceById } from '../lib/data'
+import { categories, categoryOf, districtById, districts, haversineKm, serviceById } from '../lib/data'
 import type { CategoryId } from '../lib/data'
 import { formatDate, inr, useI18n } from '../lib/i18n'
 import type { Navigate } from '../lib/pages'
@@ -223,7 +223,17 @@ export function OperatorPage({ navigate }: { navigate: Navigate }) {
 
       <section className="px-5 pt-5">
         <SectionHead title={t('availableWork')} sub={`${radius} km · ${profile.online ? t('online') : t('offline')}`} />
-        {available.length === 0 ? (
+        {!profile.online ? (
+          <div className="card flex items-center gap-2.5 p-3.5">
+            <span className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-wash text-leaf-deep">
+              <Power size={16} />
+            </span>
+            <p className="text-[11px] font-semibold leading-snug text-body">{t('goOnlineForWork')}</p>
+            <button onClick={toggleOnline} className="btn btn-sm btn-primary ml-auto flex-none !text-[10.5px]">
+              {t('goOnline')}
+            </button>
+          </div>
+        ) : available.length === 0 ? (
           <div className="card px-4 py-3">
             <p className="text-[11px] font-semibold text-muted">{t('noAvailable')}</p>
           </div>
@@ -344,7 +354,7 @@ function InstantCard({
   navigate: Navigate
 }) {
   const { t } = useI18n()
-  const seconds = Math.max(0, 45 - Math.floor((Date.now() - order.createdAt) / 1000))
+  const seconds = Math.max(0, 180 - Math.floor((Date.now() - order.createdAt) / 1000))
   const km = haversineKm([profileLat, profileLng], [order.lat, order.lng])
   return (
     <div className="card border-[#f0d6a8] bg-[#fffaf0] p-3">
@@ -525,7 +535,7 @@ function OtpAction({ label, cta, onVerify }: { label: string; cta: string; onVer
 
 function SetupSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
   const { t, l, lang } = useI18n()
-  const { profile, updateOperator, notify } = useStore()
+  const { profile, updateOperator, notify, state } = useStore()
   const [machine, setMachine] = useState('')
   const [village, setVillage] = useState('')
   const [district, setDistrict] = useState('mandya')
@@ -666,7 +676,8 @@ function SetupSheet({ open, onClose }: { open: boolean; onClose: () => void }) {
           <Check size={15} /> {t('saveServices')}
         </button>
         <p className="text-center text-[9px] text-muted">
-          {l(districtById(district).name)} · {formatDate(new Date().toISOString(), lang)} · {demoPartners.length} {t('available')}
+          {l(districtById(district).name)} · {formatDate(new Date().toISOString(), lang)} ·{' '}
+          {state.profiles.filter((p) => p.online).length} {t('operatorsOnline').toLowerCase()}
         </p>
       </div>
     </Sheet>

@@ -18,7 +18,6 @@ import { Labeled, Sheet } from '../components/ui'
 import {
   categories,
   defaultQty,
-  demoPartners,
   districtById,
   districts,
   packageById,
@@ -226,7 +225,7 @@ function BookingSheet({
   onBooked: (orderId: string) => void
 }) {
   const { t, l } = useI18n()
-  const { user, priceOf, createOrder } = useStore()
+  const { user, priceOf, createOrder, state } = useStore()
   const unit = service?.unit ?? 'acre'
   const unitPrice = pkg ? pkg.price : service ? priceOf(service.id) : 0
   const [qty, setQty] = useState(service ? defaultQty(unit) : 1)
@@ -255,11 +254,11 @@ function BookingSheet({
   const markers = useMemo(
     () => [
       { id: 'me', lat: coords[0], lng: coords[1], kind: 'me' as const, label: t('fieldAddress') },
-      ...demoPartners
+      ...state.profiles
         .filter((p) => p.online)
-        .map((p) => ({ id: p.id, lat: p.lat, lng: p.lng, kind: 'partner' as const, label: p.name })),
+        .map((p) => ({ id: p.userId, lat: p.lat, lng: p.lng, kind: 'partner' as const, label: p.name })),
     ],
-    [coords, t],
+    [coords, state.profiles, t],
   )
 
   function useGps() {

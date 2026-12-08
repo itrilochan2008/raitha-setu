@@ -15,7 +15,7 @@ import type { ReactNode } from 'react'
 
 import { MapView } from '../components/MapView'
 import { EmptyState, OrderTimeline, OtpCode, StatusPill, TractorLoader } from '../components/ui'
-import { demoPartners, districtById, haversineKm, packageById, serviceById } from '../lib/data'
+import { districtById, haversineKm, packageById, serviceById } from '../lib/data'
 import { formatDate, inr, useI18n } from '../lib/i18n'
 import type { Navigate } from '../lib/pages'
 import { useStore } from '../lib/store'
@@ -32,22 +32,18 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
       : serviceById(order.serviceId)?.name
     : undefined
 
-  const partner = order ? demoPartners.find((p) => p.id === order.operatorId) : undefined
+  // Only operators who are signed in and switched on appear anywhere in the app.
   const partnerProfile = order ? state.profiles.find((p) => p.userId === order.operatorId) : undefined
-  const partnerPos: [number, number] | null = partner
-    ? [partner.lat, partner.lng]
-    : partnerProfile
-      ? [partnerProfile.lat, partnerProfile.lng]
-      : null
+  const partnerPos: [number, number] | null = partnerProfile ? [partnerProfile.lat, partnerProfile.lng] : null
 
   const nearby = useMemo(() => {
     if (!order) return []
-    return demoPartners
+    return state.profiles
       .filter((p) => p.online && p.categories.includes(serviceById(order.serviceId)?.category ?? 'tractor'))
-      .map((p) => ({ partner: p, km: haversineKm([order.lat, order.lng], [p.lat, p.lng]) }))
+      .map((p) => ({ profile: p, km: haversineKm([order.lat, order.lng], [p.lat, p.lng]) }))
       .filter((entry) => entry.km <= 30)
       .sort((a, b) => a.km - b.km)
-  }, [order])
+  }, [order, state.profiles])
 
   if (!order || !name) {
     return (
@@ -67,18 +63,18 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
     ...(partnerPos
       ? [{ id: 'partner', lat: partnerPos[0], lng: partnerPos[1], kind: 'partner' as const, label: order.operatorName }]
       : nearby.slice(0, 4).map((entry) => ({
-          id: entry.partner.id,
-          lat: entry.partner.lat,
-          lng: entry.partner.lng,
+          id: entry.profile.userId,
+          lat: entry.profile.lat,
+          lng: entry.profile.lng,
           kind: 'partner' as const,
-          label: entry.partner.name,
+          label: entry.profile.name,
         }))),
   ]
 
   const live = ['searching', 'requested', 'accepted', 'arrived', 'working'].includes(order.status)
   const showStartOtp = ['accepted', 'arrived', 'working', 'completed'].includes(order.status)
   const showEndOtp = ['working', 'completed'].includes(order.status)
-  const phone = (order.operatorPhone ?? partner?.phone ?? '').replace(/\s/g, '')
+  const phone = (order.operatorPhone ?? partnerProfile?.phone ?? '').replace(/\s/g, '')
 
   return (
     <div className="page" style={{ paddingBottom: 40 }}>
@@ -136,15 +132,19 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
             </p>
             {nearby.length ? (
               <div className="mt-3 space-y-1.5">
-                <p className="eyebrow">{t('availableNear')}</p>
+                <p className="eyebrow">
+                  {t('availableNear')} · {nearby.length} {t('online')}
+                </p>
                 {nearby.slice(0, 3).map((entry) => (
-                  <div key={entry.partner.id} className="flex items-center gap-2 rounded-xl bg-paper px-2.5 py-2">
+                  <div key={entry.profile.userId} className="flex items-center gap-2 rounded-xl bg-paper px-2.5 py-2">
                     <span className="grid h-7 w-7 place-items-center rounded-lg bg-white text-leaf-deep">
                       <Tractor size={13} />
                     </span>
                     <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] font-extrabold text-ink">{entry.partner.name}</p>
-                      <p className="truncate text-[9.5px] text-muted">{l(entry.partner.machine)}</p>
+                      <p className="truncate text-[11px] font-extrabold text-ink">{entry.profile.name}</p>
+                      <p className="truncate text-[9.5px] text-muted">
+                        {entry.profile.machine || l(serviceById(order.serviceId)?.name ?? { en: '', kn: '' })}
+                      </p>
                     </div>
                     <span className="text-[9.5px] font-bold text-leaf-deep">
                       {entry.km.toFixed(1)} {t('kmAway')}
@@ -154,7 +154,7 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
               </div>
             ) : (
               <p className="mt-2 rounded-xl bg-[#fdf1d6] px-3 py-2 text-center text-[10.5px] font-semibold text-[#8f5b00]">
-                {t('noOperatorsNear')}
+                {t('noLiveOperators')}
               </p>
             )}
             <p className="mt-3 text-[9.5px] leading-relaxed text-muted">
@@ -176,7 +176,7 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
                 <p className="eyebrow">{t('yourPartner')}</p>
                 <p className="truncate text-[14px] font-extrabold text-ink">{order.operatorName}</p>
                 <p className="truncate text-[10px] text-muted">
-                  {partner ? l(partner.machine) : partnerProfile?.machine || t('verified')}
+                  {partnerProfile?.machine || t('verified')}
                 </p>
               </div>
               <a
@@ -197,7 +197,6 @@ export function TrackingPage({ orderId, navigate }: { orderId?: string; navigate
                     : t('otpEndNote')}
               </p>
             </div>
-            {order.simulated ? <p className="mt-2 text-[9px] leading-relaxed text-muted">{t('simulateNote')}</p> : null}
           </div>
         </div>
       ) : null}
