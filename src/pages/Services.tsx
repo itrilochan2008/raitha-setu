@@ -175,7 +175,7 @@ export function ServicesPage({
       </div>
 
       <section className="px-5 pt-4">
-        <div className="hero-3d relative overflow-hidden rounded-[24px] border border-white/50 shadow-[0_30px_60px_-30px_rgba(20,88,50,.75)]">
+        <div className="hero-3d relative overflow-hidden rounded-[24px] border border-white/50 shadow-[0_30px_60px_-30px_rgba(122,92,52,.75)]">
           <img src="/images/svc-tractor.jpg" alt="" className="h-[248px] w-full object-cover" />
           <div
             className="absolute inset-0"

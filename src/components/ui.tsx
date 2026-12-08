@@ -66,12 +66,12 @@ export function Logo({ size = 40 }: { size?: number }) {
         height: size,
         background: 'linear-gradient(155deg,#46cb6c 0%,#1e9a4c 55%,#0d7a3a 100%)',
         border: '1px solid rgba(255,255,255,.7)',
-        boxShadow: '0 10px 20px -12px rgba(20,120,60,.9)',
+        boxShadow: '0 10px 20px -12px rgba(90,106,52,.9)',
       }}
       aria-hidden
     >
       <svg viewBox="0 0 32 32" width={size * 0.68} height={size * 0.68} fill="none">
-        <path d="M6 20h20v4H6z" fill="#cff76d" />
+        <path d="M6 20h20v4H6z" fill="#cfe08a" />
         <path d="M9 20V14h8l3 6" fill="#f6ffee" />
         <circle cx="11" cy="24" r="3.4" fill="#0d7a3a" stroke="#f6ffee" strokeWidth="1.7" />
         <circle cx="23" cy="24" r="2.6" fill="#0d7a3a" stroke="#f6ffee" strokeWidth="1.7" />

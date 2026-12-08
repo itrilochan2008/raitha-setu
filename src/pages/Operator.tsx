@@ -119,11 +119,11 @@ export function OperatorPage({ navigate }: { navigate: Navigate }) {
           onClick={toggleOnline}
           className="mt-3 flex w-full items-center gap-3 rounded-[22px] border p-3.5 text-left transition"
           style={{
-            borderColor: profile.online ? 'rgba(47,168,79,.45)' : 'var(--color-line)',
+            borderColor: profile.online ? 'rgba(75,139,63,.45)' : 'var(--color-line)',
             background: profile.online
-              ? 'linear-gradient(135deg,#eafde6,#c7f1cd)'
+              ? 'linear-gradient(135deg,#f5efdd,#dfe6c0)'
               : 'rgba(255,255,255,.92)',
-            boxShadow: profile.online ? '0 22px 40px -26px rgba(20,120,60,.65)' : 'var(--shadow-card)',
+            boxShadow: profile.online ? '0 22px 40px -26px rgba(90,106,52,.65)' : 'var(--shadow-card)',
           }}
         >
           <span
@@ -159,7 +159,7 @@ export function OperatorPage({ navigate }: { navigate: Navigate }) {
 
       <section className="px-5 pt-4">
         <div className="flex items-center gap-2 rounded-2xl border border-line bg-white p-3">
-          <div className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-linear-to-b from-[#3aa55e] to-[#12673a] text-[13px] font-extrabold text-white">
+          <div className="grid h-9 w-9 flex-none place-items-center rounded-xl bg-linear-to-b from-[#5da049] to-[#356b2c] text-[13px] font-extrabold text-white">
             {profile.name.slice(0, 1)}
           </div>
           <div className="min-w-0 flex-1">
