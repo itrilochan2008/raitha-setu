@@ -175,14 +175,14 @@ export function ServicesPage({
       </div>
 
       <section className="px-5 pt-4">
-        <div className="hero-3d relative overflow-hidden rounded-[14px] border-[1.5px] border-ink shadow-[5px_6px_0_rgba(21,20,14,.9)]">
+        <div className="hero-3d relative overflow-hidden rounded-[24px] border border-white/50 shadow-[0_30px_60px_-30px_rgba(20,88,50,.75)]">
           <img src="/images/svc-tractor.jpg" alt="" className="h-[248px] w-full object-cover" />
           <div
             className="absolute inset-0"
             style={{ background: 'linear-gradient(120deg, rgba(7,26,14,.9) 8%, rgba(7,26,14,.45) 55%, rgba(7,26,14,.1))' }}
           />
           <div className="absolute inset-0 flex flex-col justify-between p-4">
-            <span className="flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-lime backdrop-blur">
+            <span className="flex w-fit items-center gap-1.5 rounded-full border border-white/25 bg-[#0b5c33]/45 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-lime backdrop-blur">
               <Sparkles size={10} /> {t('trustLine')}
             </span>
             <div>

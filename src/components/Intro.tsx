@@ -42,7 +42,7 @@ export function Intro({ onDone }: { onDone: () => void }) {
             <p className="text-[13px] font-bold text-white/90">ರೈತ ಸೇತು</p>
           </div>
         </div>
-        <span className="rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
+        <span className="rounded-full border border-white/25 bg-[#0b5c33]/45 px-2.5 py-1 text-[9px] font-bold uppercase tracking-[0.18em] text-white/80 backdrop-blur">
           Karnataka
         </span>
       </div>

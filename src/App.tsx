@@ -152,7 +152,7 @@ export function App() {
 
       {toast ? (
         <div
-          className={`fixed left-1/2 z-[75] -translate-x-1/2 whitespace-nowrap rounded-full bg-forest px-4 py-2 text-[11px] font-bold text-white shadow-[0_18px_40px_-16px_rgba(5,20,11,.9)] ${
+          className={`fixed left-1/2 z-[75] -translate-x-1/2 whitespace-nowrap rounded-full bg-forest px-4 py-2 text-[11px] font-bold text-white shadow-[0_18px_34px_-14px_rgba(20,120,60,.6)] ${
             showNav ? 'bottom-[108px]' : 'bottom-[24px]'
           }`}
           role="status"

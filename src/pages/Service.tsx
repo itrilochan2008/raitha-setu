@@ -72,16 +72,16 @@ export function ServicePage({
     <div className="page" style={{ paddingBottom: 132 }}>
       <div className="relative h-[250px] overflow-hidden">
         <img src={image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.55)_0%,rgba(5,20,11,.05)_38%,rgba(243,234,215,.98)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.55)_0%,rgba(5,20,11,.05)_38%,rgba(241,250,236,.98)_100%)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
           <button
             onClick={() => navigate('services')}
-            className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-black/30 text-white backdrop-blur"
+            className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-[#0b5c33]/50 text-white backdrop-blur"
             aria-label={t('back')}
           >
             <ArrowLeft size={16} />
           </button>
-          <span className="rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-lime backdrop-blur">
+          <span className="rounded-full border border-white/25 bg-[#0b5c33]/45 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.14em] text-lime backdrop-blur">
             {pkg ? t('packagesTitle') : l(categories.find((c) => c.id === service!.category)!.name)}
           </span>
         </div>

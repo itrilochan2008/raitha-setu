@@ -119,16 +119,16 @@ export function OperatorPage({ navigate }: { navigate: Navigate }) {
           onClick={toggleOnline}
           className="mt-3 flex w-full items-center gap-3 rounded-[22px] border p-3.5 text-left transition"
           style={{
-            borderColor: profile.online ? 'rgba(198,236,122,.35)' : 'var(--color-line)',
+            borderColor: profile.online ? 'rgba(47,168,79,.45)' : 'var(--color-line)',
             background: profile.online
-              ? 'linear-gradient(135deg,#123d25,#0b2516)'
-              : 'rgba(255,255,255,.85)',
-            boxShadow: profile.online ? '0 20px 40px -26px rgba(8,45,24,.9)' : 'var(--shadow-card)',
+              ? 'linear-gradient(135deg,#eafde6,#c7f1cd)'
+              : 'rgba(255,255,255,.92)',
+            boxShadow: profile.online ? '0 22px 40px -26px rgba(20,120,60,.65)' : 'var(--shadow-card)',
           }}
         >
           <span
             className={`grid h-11 w-11 flex-none place-items-center rounded-2xl ${
-              profile.online ? 'bg-lime/20 text-lime' : 'bg-wash text-leaf-deep'
+              profile.online ? 'bg-white text-leaf-deep' : 'bg-wash text-leaf-deep'
             }`}
           >
             {profile.online ? <Power size={20} /> : <WifiOff size={19} />}
@@ -136,13 +136,13 @@ export function OperatorPage({ navigate }: { navigate: Navigate }) {
           <span className="min-w-0 flex-1">
             <span
               className="block text-[9px] font-extrabold uppercase tracking-[0.14em]"
-              style={{ color: profile.online ? '#c6ec7a' : 'var(--color-muted)' }}
+              style={{ color: profile.online ? 'var(--color-leaf-deep)' : 'var(--color-muted)' }}
             >
               {profile.online ? t('online') : t('offline')}
             </span>
             <span
               className="mt-0.5 block text-[11px] font-semibold leading-snug"
-              style={{ color: profile.online ? 'rgba(255,255,255,.8)' : 'var(--color-body)' }}
+              style={{ color: profile.online ? 'var(--color-body)' : 'var(--color-body)' }}
             >
               {profile.online ? t('onlineNowLabel') : t('offlineNowLabel')}
             </span>

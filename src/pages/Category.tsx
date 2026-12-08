@@ -22,16 +22,16 @@ export function CategoryPage({
     <div className="page">
       <div className="relative h-[214px] overflow-hidden">
         <img src={category.image} alt="" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.65)_0%,rgba(5,20,11,.15)_45%,rgba(243,234,215,.98)_100%)]" />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(5,20,11,.65)_0%,rgba(5,20,11,.15)_45%,rgba(241,250,236,.98)_100%)]" />
         <div className="absolute inset-x-0 top-0 flex items-center justify-between px-4 pt-[max(14px,env(safe-area-inset-top))]">
           <button
             onClick={() => navigate('services')}
-            className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-black/25 text-white backdrop-blur"
+            className="grid h-9 w-9 place-items-center rounded-full border border-white/30 bg-[#0b5c33]/45 text-white backdrop-blur"
             aria-label={t('back')}
           >
             <ArrowLeft size={16} />
           </button>
-          <span className="rounded-full border border-white/25 bg-black/25 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white/85 backdrop-blur">
+          <span className="rounded-full border border-white/25 bg-[#0b5c33]/45 px-2.5 py-1 text-[9px] font-extrabold uppercase tracking-[0.16em] text-white/85 backdrop-blur">
             {list.length} {t('services').toLowerCase()}
           </span>
         </div>
@@ -60,7 +60,7 @@ export function CategoryPage({
             >
               <div className="relative h-[62px] w-[72px] flex-none overflow-hidden rounded-2xl">
                 <img src={category.image} alt="" className="h-full w-full object-cover" loading="lazy" />
-                <div className="absolute inset-0 bg-[#08210f]/20" />
+                <div className="absolute inset-0 bg-[#0b5c33]/20" />
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-1.5">
